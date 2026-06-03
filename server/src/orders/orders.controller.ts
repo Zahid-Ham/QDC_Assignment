@@ -10,6 +10,8 @@ export class OrdersController {
     return this.ordersService.findAll();
   }
 
+  // Endpoint to get a summary of garment counts by status.
+  // Must be declared before GET ':id' to avoid 'summary' being parsed as an order ID.
   @Get('summary')
   getSummary(): { [status: string]: number } {
     return this.ordersService.getGarmentStatusSummary();

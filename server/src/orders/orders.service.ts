@@ -46,6 +46,7 @@ export class OrdersService {
     return ORDERS.find((o) => o.id === id);
   }
 
+  // Calculates a summary of garment counts grouped by their status
   getGarmentStatusSummary(): { [status: string]: number } {
     const summary: { [status: string]: number } = {};
     for (const order of ORDERS) {
